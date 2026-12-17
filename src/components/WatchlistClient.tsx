@@ -187,20 +187,22 @@ export function WatchlistClient({ username, initialItems }: Props) {
           </div>
 
           {/* Right: Actions & User */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {activeTab === "watchlist" && (
               <button
                 onClick={handleRandomPick}
                 disabled={filteredItems.length === 0}
-                className="px-3 py-1.5 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white rounded-md transition cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white rounded-md transition cursor-pointer whitespace-nowrap"
+                title="Surprise Me"
               >
-                🎲 Surprise Me
+                🎲 <span className="hidden sm:inline">Surprise Me</span>
+                <span className="sm:hidden">Random</span>
               </button>
             )}
 
             <button
               onClick={openAddModal}
-              className="px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-[#E50914] hover:bg-[#F40612] text-white rounded-md transition cursor-pointer"
+              className="px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-[#E50914] hover:bg-[#F40612] text-white rounded-md transition cursor-pointer whitespace-nowrap"
             >
               + Add
             </button>
@@ -217,7 +219,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="px-2.5 py-1.5 text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+                className="px-2 sm:px-2.5 py-1.5 text-xs text-neutral-400 hover:text-white transition cursor-pointer whitespace-nowrap"
               >
                 Sign Out
               </button>
@@ -324,30 +326,32 @@ export function WatchlistClient({ username, initialItems }: Props) {
             className="flex-1 px-4 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-white/40 transition"
           />
 
-          <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3.5 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
-          >
-            <option value="All Categories">All Categories</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 sm:flex gap-2.5">
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="w-full sm:w-auto px-3 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
+            >
+              <option value="All Categories">All Categories</option>
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
 
-          <select
-            value={sortBy}
-            onChange={(e) =>
-              setSortBy(e.target.value as "newest" | "title" | "year")
-            }
-            className="px-3.5 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
-          >
-            <option value="newest">Newest Added</option>
-            <option value="year">Release Year</option>
-            <option value="title">Title (A–Z)</option>
-          </select>
+            <select
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(e.target.value as "newest" | "title" | "year")
+              }
+              className="w-full sm:w-auto px-3 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
+            >
+              <option value="newest">Newest Added</option>
+              <option value="year">Release Year</option>
+              <option value="title">Title (A–Z)</option>
+            </select>
+          </div>
         </div>
 
         {/* Netflix-Style Dark List */}
@@ -375,11 +379,11 @@ export function WatchlistClient({ username, initialItems }: Props) {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="group bg-[#1B1B1B] border border-white/10 hover:border-[#E50914]/60 hover:bg-[#242424] rounded-xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3 transition"
+                className="group bg-[#1B1B1B] border border-white/10 hover:border-[#E50914]/60 hover:bg-[#242424] rounded-xl p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 sm:mt-0 ${
                       item.status === "watched"
                         ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
                         : "bg-white/5 text-neutral-300 border border-white/10 group-hover:bg-[#E50914] group-hover:text-white group-hover:border-[#E50914] transition"
@@ -388,23 +392,21 @@ export function WatchlistClient({ username, initialItems }: Props) {
                     {item.status === "watched" ? "✓" : "▶"}
                   </span>
 
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <p className="font-semibold text-sm sm:text-base text-white truncate">
-                        {item.title}
-                      </p>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-sm sm:text-base text-white leading-snug break-words">
+                      {item.title}
                       {item.release_year && (
-                        <span className="text-xs font-medium text-neutral-400 shrink-0">
+                        <span className="text-xs font-medium text-neutral-400 ml-1.5">
                           ({item.release_year})
                         </span>
                       )}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 mt-1">
-                      <span className="text-[11px] font-semibold bg-white/10 text-neutral-300 px-2 py-0.5 rounded">
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                      <span className="text-[11px] font-semibold bg-white/10 text-neutral-300 px-2 py-0.5 rounded whitespace-nowrap">
                         {item.category}
                       </span>
                       {item.notes && (
-                        <span className="text-xs text-neutral-400 truncate">
+                        <span className="text-xs text-neutral-400 break-words">
                           {item.notes}
                         </span>
                       )}
@@ -412,11 +414,11 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/5 sm:pt-0 sm:border-t-0 shrink-0">
                   <button
                     onClick={() => handleToggleStatus(item)}
                     disabled={isPending}
-                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer ${
+                    className={`flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer whitespace-nowrap ${
                       item.status === "watchlist"
                         ? "bg-white text-black hover:bg-neutral-200"
                         : "bg-white/10 text-neutral-200 hover:bg-white/20"
@@ -431,14 +433,14 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   </button>
                   <button
                     onClick={() => openEditModal(item)}
-                    className="px-2.5 py-1.5 text-xs font-medium text-neutral-300 bg-white/5 hover:bg-white/15 border border-white/10 rounded-md transition cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium text-neutral-300 bg-white/5 hover:bg-white/15 border border-white/10 rounded-md transition cursor-pointer whitespace-nowrap"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => handleDelete(item)}
                     disabled={isPending}
-                    className="px-2.5 py-1.5 text-xs font-medium text-red-400 bg-[#E50914]/10 hover:bg-[#E50914]/25 border border-[#E50914]/30 rounded-md transition cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium text-red-400 bg-[#E50914]/10 hover:bg-[#E50914]/25 border border-[#E50914]/30 rounded-md transition cursor-pointer whitespace-nowrap"
                   >
                     Delete
                   </button>
@@ -476,7 +478,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                     Category
