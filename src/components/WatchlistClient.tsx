@@ -140,7 +140,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
     <div className="min-h-screen bg-[#141414] text-white">
       {/* Sticky Netflix-Style Navbar */}
       <header className="sticky top-0 z-30 bg-gradient-to-b from-black/95 to-[#141414]/90 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-3.5 flex items-center justify-between gap-4">
           {/* Left: Brand + Inline Nav Links */}
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5 select-none">
@@ -234,7 +234,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
             "radial-gradient(ellipse 80% 100% at 50% 0%, rgba(229, 9, 20, 0.16), transparent 75%)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-6">
+        <div className="w-full px-4 sm:px-6 lg:px-10 pt-7 pb-6">
           {/* Mobile Tabs */}
           <div className="flex sm:hidden gap-2 mb-5">
             <button
@@ -279,7 +279,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6">
+      <main className="w-full px-4 sm:px-6 lg:px-10 py-6">
         {/* Random Pick Spotlight */}
         {randomPick && (
           <div className="mb-6 bg-gradient-to-r from-[#2A0A0D] via-[#1F1516] to-[#1B1B1B] border border-[#E50914]/40 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
@@ -371,7 +371,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
