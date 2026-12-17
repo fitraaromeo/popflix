@@ -143,9 +143,17 @@ export function WatchlistClient({ username, initialItems }: Props) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           {/* Left: Brand + Inline Nav Links */}
           <div className="flex items-center gap-6">
-            <span className="text-xl sm:text-2xl font-black tracking-wider text-[#E50914] select-none">
-              POPFLIX
-            </span>
+            <div className="flex items-center gap-2.5 select-none">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/popflix-logo.png"
+                alt="PopFlix"
+                className="w-7 h-7 rounded-md"
+              />
+              <span className="text-xl sm:text-2xl font-black tracking-wider text-[#E50914]">
+                POPFLIX
+              </span>
+            </div>
 
             <nav className="hidden sm:flex items-center gap-5">
               <button

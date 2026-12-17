@@ -26,9 +26,17 @@ export function AuthForm({ mode, action }: AuthFormProps) {
 
       {/* Top Brand Bar */}
       <header className="relative z-10 max-w-5xl w-full mx-auto px-6 py-6">
-        <span className="text-2xl sm:text-3xl font-black tracking-wider text-[#E50914] select-none">
-          POPFLIX
-        </span>
+        <div className="flex items-center gap-2.5 select-none">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/popflix-logo.png"
+            alt="PopFlix"
+            className="w-8 h-8 rounded-md"
+          />
+          <span className="text-2xl sm:text-3xl font-black tracking-wider text-[#E50914]">
+            POPFLIX
+          </span>
+        </div>
       </header>
 
       {/* Centered Auth Card */}
