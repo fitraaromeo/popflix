@@ -20,12 +20,12 @@ export async function registerAction(
 
   if (!USERNAME_REGEX.test(rawUsername)) {
     return {
-      error: "Username harus 3–20 karakter (hanya huruf kecil, angka, atau underscore _).",
+      error: "Username must be 3–20 characters (lowercase letters, numbers, or _).",
     };
   }
 
   if (password.length < 6) {
-    return { error: "Password minimal 6 karakter." };
+    return { error: "Password must be at least 6 characters." };
   }
 
   const { data: existing } = await supabaseAdmin
@@ -35,7 +35,7 @@ export async function registerAction(
     .maybeSingle();
 
   if (existing) {
-    return { error: "Username sudah dipakai, coba yang lain." };
+    return { error: "Username is already taken. Please choose another." };
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
@@ -47,8 +47,7 @@ export async function registerAction(
     .single();
 
   if (error || !newUser) {
-    console.error("REGISTER ERROR:", error);
-    return { error: `Gagal membuat akun: ${error?.message ?? "Unknown error"}` };
+    return { error: "Failed to create account. Please try again." };
   }
 
   await createSession({ userId: newUser.id, username: newUser.username });
@@ -63,7 +62,7 @@ export async function loginAction(
   const password = String(formData.get("password") ?? "");
 
   if (!rawUsername || !password) {
-    return { error: "Username dan password wajib diisi." };
+    return { error: "Username and password are required." };
   }
 
   const { data: user } = await supabaseAdmin
@@ -73,12 +72,12 @@ export async function loginAction(
     .maybeSingle();
 
   if (!user) {
-    return { error: "Username atau password salah." };
+    return { error: "Invalid username or password." };
   }
 
   const isValid = await bcrypt.compare(password, user.password_hash);
   if (!isValid) {
-    return { error: "Username atau password salah." };
+    return { error: "Invalid username or password." };
   }
 
   await createSession({ userId: user.id, username: user.username });

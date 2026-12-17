@@ -3,7 +3,6 @@ import { getSession } from "@/lib/session";
 import { supabaseAdmin } from "@/lib/supabase";
 import { WatchlistClient } from "@/components/WatchlistClient";
 import type { WatchlistItem } from "@/lib/categories";
-export const instant = false;
 
 export default async function HomePage() {
   const session = await getSession();

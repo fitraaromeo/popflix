@@ -1,22 +1,25 @@
 export const CATEGORIES = [
-  "Drakor",
-  "Film Korea",
-  "Series Indo",
-  "Film Indo",
-  "Film Asean",
-  "Film Barat",
-  "Series Barat",
-  "Series Jepang",
+  "K-Drama",
+  "Korean Movie",
+  "Indonesian Series",
+  "Indonesian Movie",
+  "ASEAN Movie",
+  "Western Movie",
+  "Western Series",
+  "Japanese Series",
   "Anime",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
+
+export type WatchStatus = "watchlist" | "watched";
 
 export type WatchlistItem = {
   id: string;
   user_id: string;
   title: string;
   category: string;
+  status: WatchStatus;
   notes: string;
   created_at: string;
   updated_at: string;

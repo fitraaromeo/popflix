@@ -4,7 +4,7 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
 
 if (!supabaseUrl || !supabaseSecretKey) {
-  throw new Error("SUPABASE_URL dan SUPABASE_SECRET_KEY wajib diisi di .env.local");
+  throw new Error("SUPABASE_URL and SUPABASE_SECRET_KEY must be set in .env.local");
 }
 
 export const supabaseAdmin = createClient(supabaseUrl, supabaseSecretKey, {

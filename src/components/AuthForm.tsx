@@ -20,8 +20,8 @@ export function AuthForm({ mode, action }: AuthFormProps) {
           <h1 className="text-2xl font-bold text-gray-900">🍿 PopFlix</h1>
           <p className="text-sm text-gray-500 mt-1">
             {isLogin
-              ? "Masuk untuk melihat daftar Watchlist kamu."
-              : "Buat akun baru dengan username & password."}
+              ? "Sign in to manage your movie & series lists."
+              : "Create an account with your username & password."}
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
               type="text"
               required
               autoComplete="username"
-              placeholder="contoh: budi_99"
+              placeholder="e.g. john_doe"
               className="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500 text-gray-900"
             />
           </div>
@@ -50,7 +50,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
               required
               minLength={6}
               autoComplete={isLogin ? "current-password" : "new-password"}
-              placeholder="Minimal 6 karakter"
+              placeholder="At least 6 characters"
               className="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500 text-gray-900"
             />
           </div>
@@ -66,17 +66,17 @@ export function AuthForm({ mode, action }: AuthFormProps) {
             disabled={isPending}
             className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition cursor-pointer"
           >
-            {isPending ? "Memproses..." : isLogin ? "Masuk" : "Daftar"}
+            {isPending ? "Processing..." : isLogin ? "Sign In" : "Sign Up"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-5">
-          {isLogin ? "Belum punya akun? " : "Sudah punya akun? "}
+          {isLogin ? "Don't have an account? " : "Already have an account? "}
           <Link
             href={isLogin ? "/register" : "/login"}
             className="text-rose-600 font-semibold hover:underline"
           >
-            {isLogin ? "Daftar" : "Masuk"}
+            {isLogin ? "Sign Up" : "Sign In"}
           </Link>
         </p>
       </div>

@@ -6,7 +6,7 @@ const COOKIE_NAME = "popflix_session";
 function getSecretKey() {
   const secret = process.env.SESSION_SECRET;
   if (!secret || secret.length < 16) {
-    throw new Error("SESSION_SECRET wajib diisi di .env.local (minimal 16 karakter)");
+    throw new Error("SESSION_SECRET must be set in .env.local (at least 16 characters)");
   }
   return new TextEncoder().encode(secret);
 }
