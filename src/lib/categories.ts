@@ -20,6 +20,7 @@ export type WatchlistItem = {
   title: string;
   category: string;
   status: WatchStatus;
+  release_year: number | null;
   notes: string;
   created_at: string;
   updated_at: string;

@@ -19,7 +19,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
   const [activeTab, setActiveTab] = useState<WatchStatus>("watchlist");
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
-  const [sortBy, setSortBy] = useState<"newest" | "title">("newest");
+  const [sortBy, setSortBy] = useState<"newest" | "title" | "year">("newest");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<WatchlistItem | null>(null);
@@ -60,12 +60,18 @@ export function WatchlistClient({ username, initialItems }: Props) {
         !term ||
         item.title.toLowerCase().includes(term) ||
         item.category.toLowerCase().includes(term) ||
+        String(item.release_year ?? "").includes(term) ||
         (item.notes ?? "").toLowerCase().includes(term);
       return matchCat && matchSearch;
     });
 
     if (sortBy === "title") {
       return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sortBy === "year") {
+      return [...list].sort(
+        (a, b) => (b.release_year ?? 0) - (a.release_year ?? 0)
+      );
     }
     return list;
   }, [tabItems, search, selectedCategory, sortBy]);
@@ -278,6 +284,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
               </p>
               <p className="text-xs text-neutral-300 mt-1">
                 {randomPick.category}
+                {randomPick.release_year ? ` • ${randomPick.release_year}` : ""}
                 {randomPick.notes ? ` • ${randomPick.notes}` : ""}
               </p>
             </div>
@@ -324,10 +331,13 @@ export function WatchlistClient({ username, initialItems }: Props) {
 
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "newest" | "title")}
+            onChange={(e) =>
+              setSortBy(e.target.value as "newest" | "title" | "year")
+            }
             className="px-3.5 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
           >
-            <option value="newest">Newest</option>
+            <option value="newest">Newest Added</option>
+            <option value="year">Release Year</option>
             <option value="title">Title (A–Z)</option>
           </select>
         </div>
@@ -371,9 +381,16 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   </span>
 
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm sm:text-base text-white truncate">
-                      {item.title}
-                    </p>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <p className="font-semibold text-sm sm:text-base text-white truncate">
+                        {item.title}
+                      </p>
+                      {item.release_year && (
+                        <span className="text-xs font-medium text-neutral-400 shrink-0">
+                          ({item.release_year})
+                        </span>
+                      )}
+                    </div>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       <span className="text-[11px] font-semibold bg-white/10 text-neutral-300 px-2 py-0.5 rounded">
                         {item.category}
@@ -451,7 +468,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                     Category
@@ -481,6 +498,21 @@ export function WatchlistClient({ username, initialItems }: Props) {
                     <option value="watchlist">Watchlist</option>
                     <option value="watched">Watched</option>
                   </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
+                    Year
+                  </label>
+                  <input
+                    name="release_year"
+                    type="number"
+                    min={1888}
+                    max={2100}
+                    defaultValue={editingItem?.release_year ?? ""}
+                    placeholder="2024"
+                    className="w-full px-3 py-2.5 text-sm bg-[#262626] border border-white/10 rounded-md text-white placeholder-neutral-500 focus:outline-none focus:border-white"
+                  />
                 </div>
               </div>
 
