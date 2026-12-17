@@ -131,38 +131,79 @@ export function WatchlistClient({ username, initialItems }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-gray-900">
-      {/* Top Navbar */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="text-xl">🍿</span>
-            <div>
-              <h1 className="text-lg font-bold leading-tight">PopFlix</h1>
-              <p className="text-xs text-gray-500">Hi, {username}</p>
-            </div>
+    <div className="min-h-screen bg-[#141414] text-white">
+      {/* Sticky Netflix-Style Navbar */}
+      <header className="sticky top-0 z-30 bg-gradient-to-b from-black/95 to-[#141414]/90 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+          {/* Left: Brand + Inline Nav Links */}
+          <div className="flex items-center gap-6">
+            <span className="text-xl sm:text-2xl font-black tracking-wider text-[#E50914] select-none">
+              POPFLIX
+            </span>
+
+            <nav className="hidden sm:flex items-center gap-5">
+              <button
+                onClick={() => switchTab("watchlist")}
+                className={`text-sm font-semibold transition cursor-pointer flex items-center gap-2 py-1 border-b-2 ${
+                  activeTab === "watchlist"
+                    ? "text-white border-[#E50914]"
+                    : "text-neutral-400 border-transparent hover:text-neutral-200"
+                }`}
+              >
+                <span>My Watchlist</span>
+                <span className="text-[11px] bg-white/10 text-neutral-300 px-1.5 py-0.5 rounded">
+                  {watchlistCount}
+                </span>
+              </button>
+
+              <button
+                onClick={() => switchTab("watched")}
+                className={`text-sm font-semibold transition cursor-pointer flex items-center gap-2 py-1 border-b-2 ${
+                  activeTab === "watched"
+                    ? "text-white border-[#E50914]"
+                    : "text-neutral-400 border-transparent hover:text-neutral-200"
+                }`}
+              >
+                <span>Watched</span>
+                <span className="text-[11px] bg-white/10 text-neutral-300 px-1.5 py-0.5 rounded">
+                  {watchedCount}
+                </span>
+              </button>
+            </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Right: Actions & User */}
+          <div className="flex items-center gap-2.5">
             {activeTab === "watchlist" && (
               <button
                 onClick={handleRandomPick}
                 disabled={filteredItems.length === 0}
-                className="px-3 py-2 text-xs sm:text-sm font-medium bg-white border border-gray-200 hover:bg-gray-50 disabled:opacity-40 rounded-lg cursor-pointer"
+                className="px-3 py-1.5 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white rounded-md transition cursor-pointer"
               >
-                🎲 Pick Random
+                🎲 Surprise Me
               </button>
             )}
+
             <button
               onClick={openAddModal}
-              className="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-lg cursor-pointer"
+              className="px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-[#E50914] hover:bg-[#F40612] text-white rounded-md transition cursor-pointer"
             >
               + Add
             </button>
+
+            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-white/15">
+              <span className="w-7 h-7 rounded bg-[#E50914]/25 border border-[#E50914]/50 text-[#ff6b72] text-xs font-bold flex items-center justify-center uppercase">
+                {username.slice(0, 1)}
+              </span>
+              <span className="text-xs text-neutral-300 font-medium">
+                {username}
+              </span>
+            </div>
+
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="px-3 py-2 text-xs sm:text-sm text-gray-500 hover:text-gray-800 cursor-pointer"
+                className="px-2.5 py-1.5 text-xs text-neutral-400 hover:text-white transition cursor-pointer"
               >
                 Sign Out
               </button>
@@ -171,86 +212,107 @@ export function WatchlistClient({ username, initialItems }: Props) {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-6">
-        {/* Menu Tabs: Watchlist & Watched */}
-        <div className="inline-flex bg-white border border-gray-200 rounded-xl p-1 mb-5">
-          <button
-            onClick={() => switchTab("watchlist")}
-            className={`px-4 py-2 text-sm font-semibold rounded-lg transition cursor-pointer flex items-center gap-2 ${
-              activeTab === "watchlist"
-                ? "bg-rose-600 text-white"
-                : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-            }`}
-          >
-            <span>Watchlist</span>
-            <span
-              className={`text-xs px-1.5 py-0.5 rounded-md ${
+      {/* Subtle Cinema Hero Banner */}
+      <div
+        className="border-b border-white/5"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 100% at 50% 0%, rgba(229, 9, 20, 0.16), transparent 75%)",
+        }}
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-7 pb-6">
+          {/* Mobile Tabs */}
+          <div className="flex sm:hidden gap-2 mb-5">
+            <button
+              onClick={() => switchTab("watchlist")}
+              className={`flex-1 py-2 text-xs font-bold rounded-md transition cursor-pointer ${
                 activeTab === "watchlist"
-                  ? "bg-rose-500 text-white"
-                  : "bg-gray-100 text-gray-600"
+                  ? "bg-[#E50914] text-white"
+                  : "bg-[#222222] text-neutral-400"
               }`}
             >
-              {watchlistCount}
-            </span>
-          </button>
-
-          <button
-            onClick={() => switchTab("watched")}
-            className={`px-4 py-2 text-sm font-semibold rounded-lg transition cursor-pointer flex items-center gap-2 ${
-              activeTab === "watched"
-                ? "bg-rose-600 text-white"
-                : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-            }`}
-          >
-            <span>Watched</span>
-            <span
-              className={`text-xs px-1.5 py-0.5 rounded-md ${
+              Watchlist ({watchlistCount})
+            </button>
+            <button
+              onClick={() => switchTab("watched")}
+              className={`flex-1 py-2 text-xs font-bold rounded-md transition cursor-pointer ${
                 activeTab === "watched"
-                  ? "bg-rose-500 text-white"
-                  : "bg-gray-100 text-gray-600"
+                  ? "bg-[#E50914] text-white"
+                  : "bg-[#222222] text-neutral-400"
               }`}
             >
-              {watchedCount}
-            </span>
-          </button>
-        </div>
+              Watched ({watchedCount})
+            </button>
+          </div>
 
-        {/* Random Pick Banner */}
-        {randomPick && (
-          <div className="mb-5 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-rose-600">
-                🎲 Tonight&apos;s Random Pick
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E50914] mb-1">
+                {activeTab === "watchlist" ? "Up Next" : "Archive"}
               </p>
-              <p className="font-bold text-gray-900">{randomPick.title}</p>
-              <p className="text-xs text-gray-600">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                {activeTab === "watchlist" ? "My Watchlist" : "Watched Library"}
+              </h1>
+            </div>
+            <p className="text-xs text-neutral-400">
+              Showing{" "}
+              <span className="text-white font-semibold">
+                {filteredItems.length}
+              </span>{" "}
+              of {tabItems.length} titles
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+        {/* Random Pick Spotlight */}
+        {randomPick && (
+          <div className="mb-6 bg-gradient-to-r from-[#2A0A0D] via-[#1F1516] to-[#1B1B1B] border border-[#E50914]/40 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#E50914] mb-1">
+                🎲 Featured Pick Tonight
+              </p>
+              <p className="text-lg sm:text-xl font-extrabold text-white">
+                {randomPick.title}
+              </p>
+              <p className="text-xs text-neutral-300 mt-1">
                 {randomPick.category}
                 {randomPick.notes ? ` • ${randomPick.notes}` : ""}
               </p>
             </div>
-            <button
-              onClick={() => setRandomPick(null)}
-              className="text-xs text-gray-500 hover:text-gray-800 cursor-pointer"
-            >
-              Dismiss
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => handleToggleStatus(randomPick)}
+                disabled={isPending}
+                className="px-3.5 py-2 text-xs font-bold bg-white text-black hover:bg-neutral-200 rounded-md transition cursor-pointer"
+              >
+                ✓ Mark Watched
+              </button>
+              <button
+                onClick={() => setRandomPick(null)}
+                className="px-3 py-2 text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
           </div>
         )}
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-col sm:flex-row gap-2.5 mb-4">
+        <div className="flex flex-col sm:flex-row gap-2.5 mb-5">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search title or category..."
-            className="flex-1 px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+            placeholder="Search titles, categories, or notes..."
+            className="flex-1 px-4 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-white/40 transition"
           />
 
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+            className="px-3.5 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
           >
             <option value="All Categories">All Categories</option>
             {CATEGORIES.map((cat) => (
@@ -263,62 +325,65 @@ export function WatchlistClient({ username, initialItems }: Props) {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "newest" | "title")}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+            className="px-3.5 py-2.5 text-sm bg-[#1F1F1F] border border-white/10 rounded-lg text-white focus:outline-none focus:border-white/40 cursor-pointer"
           >
             <option value="newest">Newest</option>
             <option value="title">Title (A–Z)</option>
           </select>
         </div>
 
-        {/* Count Info */}
-        <p className="text-xs text-gray-500 mb-3">
-          Showing{" "}
-          <span className="font-semibold text-gray-700">
-            {filteredItems.length}
-          </span>{" "}
-          of {tabItems.length} {activeTab === "watchlist" ? "watchlist" : "watched"} items
-        </p>
-
-        {/* Items List */}
+        {/* Netflix-Style Dark List */}
         {filteredItems.length === 0 ? (
-          <div className="bg-white border border-gray-200 rounded-xl p-10 text-center">
-            <p className="font-semibold text-gray-800">
+          <div className="bg-[#1B1B1B] border border-white/10 rounded-xl p-12 text-center">
+            <p className="text-base font-bold text-white">
               {activeTab === "watchlist"
                 ? "Your watchlist is empty"
-                : "No watched movies yet"}
+                : "No watched titles yet"}
             </p>
-            <p className="text-sm text-gray-500 mt-1 mb-4">
+            <p className="text-sm text-neutral-400 mt-1.5 mb-5">
               {activeTab === "watchlist"
                 ? "Add a movie or series you want to watch next."
-                : "Mark items as watched from your watchlist or add one directly."}
+                : "Mark titles as watched from your watchlist or add one directly."}
             </p>
             <button
               onClick={openAddModal}
-              className="px-4 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-lg cursor-pointer"
+              className="px-5 py-2.5 text-sm font-bold bg-[#E50914] hover:bg-[#F40612] text-white rounded-md transition cursor-pointer"
             >
               {activeTab === "watchlist" ? "+ Add to Watchlist" : "+ Add Watched"}
             </button>
           </div>
         ) : (
-          <div className="bg-white border border-gray-200 rounded-xl divide-y divide-gray-100 overflow-hidden">
+          <div className="bg-[#1B1B1B] border border-white/10 rounded-xl divide-y divide-white/5 overflow-hidden">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-gray-50/70 transition"
+                className="group px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-[#242424] transition border-l-2 border-l-transparent hover:border-l-[#E50914]"
               >
-                <div className="min-w-0">
-                  <p className="font-semibold text-sm sm:text-base text-gray-900 truncate">
-                    {item.title}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 mt-1">
-                    <span className="text-xs font-medium bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md">
-                      {item.category}
-                    </span>
-                    {item.notes && (
-                      <span className="text-xs text-gray-500 truncate">
-                        {item.notes}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                      item.status === "watched"
+                        ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                        : "bg-white/5 text-neutral-300 border border-white/10 group-hover:bg-[#E50914] group-hover:text-white group-hover:border-[#E50914] transition"
+                    }`}
+                  >
+                    {item.status === "watched" ? "✓" : "▶"}
+                  </span>
+
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm sm:text-base text-white truncate">
+                      {item.title}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <span className="text-[11px] font-semibold bg-white/10 text-neutral-300 px-2 py-0.5 rounded">
+                        {item.category}
                       </span>
-                    )}
+                      {item.notes && (
+                        <span className="text-xs text-neutral-400 truncate">
+                          {item.notes}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -326,10 +391,10 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   <button
                     onClick={() => handleToggleStatus(item)}
                     disabled={isPending}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md border cursor-pointer ${
+                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer ${
                       item.status === "watchlist"
-                        ? "text-emerald-700 border-emerald-200 bg-emerald-50 hover:bg-emerald-100"
-                        : "text-gray-600 border-gray-200 bg-white hover:bg-gray-100"
+                        ? "bg-white text-black hover:bg-neutral-200"
+                        : "bg-white/10 text-neutral-200 hover:bg-white/20"
                     }`}
                     title={
                       item.status === "watchlist"
@@ -341,14 +406,14 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   </button>
                   <button
                     onClick={() => openEditModal(item)}
-                    className="px-2.5 py-1 text-xs font-medium text-gray-600 border border-gray-200 hover:bg-gray-100 rounded-md cursor-pointer"
+                    className="px-2.5 py-1.5 text-xs font-medium text-neutral-300 bg-white/5 hover:bg-white/15 border border-white/10 rounded-md transition cursor-pointer"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => handleDelete(item)}
                     disabled={isPending}
-                    className="px-2.5 py-1 text-xs font-medium text-rose-600 border border-rose-200 hover:bg-rose-50 rounded-md cursor-pointer"
+                    className="px-2.5 py-1.5 text-xs font-medium text-red-400 bg-[#E50914]/10 hover:bg-[#E50914]/25 border border-[#E50914]/30 rounded-md transition cursor-pointer"
                   >
                     Delete
                   </button>
@@ -359,12 +424,12 @@ export function WatchlistClient({ username, initialItems }: Props) {
         )}
       </main>
 
-      {/* Add / Edit Modal */}
+      {/* Netflix-Style Dark Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">
-              {editingItem ? "Edit Item" : "Add Movie / Series"}
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="w-full max-w-md bg-[#181818] border border-white/15 rounded-xl p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-white mb-5">
+              {editingItem ? "Edit Title" : "Add Movie / Series"}
             </h2>
 
             <form onSubmit={handleSave} className="space-y-4">
@@ -373,7 +438,7 @@ export function WatchlistClient({ username, initialItems }: Props) {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                   Title *
                 </label>
                 <input
@@ -381,20 +446,20 @@ export function WatchlistClient({ username, initialItems }: Props) {
                   type="text"
                   required
                   defaultValue={editingItem?.title ?? ""}
-                  placeholder="e.g. Queen of Tears"
-                  className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+                  placeholder="e.g. Stranger Things"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#262626] border border-white/10 rounded-md text-white placeholder-neutral-500 focus:outline-none focus:border-white"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                     Category
                   </label>
                   <select
                     name="category"
                     defaultValue={editingItem?.category ?? CATEGORIES[0]}
-                    className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+                    className="w-full px-3 py-2.5 text-sm bg-[#262626] border border-white/10 rounded-md text-white focus:outline-none focus:border-white"
                   >
                     {CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -405,13 +470,13 @@ export function WatchlistClient({ username, initialItems }: Props) {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                     Status
                   </label>
                   <select
                     name="status"
                     defaultValue={editingItem?.status ?? activeTab}
-                    className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+                    className="w-full px-3 py-2.5 text-sm bg-[#262626] border border-white/10 rounded-md text-white focus:outline-none focus:border-white"
                   >
                     <option value="watchlist">Watchlist</option>
                     <option value="watched">Watched</option>
@@ -420,20 +485,20 @@ export function WatchlistClient({ username, initialItems }: Props) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
                   Short Note (optional)
                 </label>
                 <input
                   name="notes"
                   type="text"
                   defaultValue={editingItem?.notes ?? ""}
-                  placeholder="e.g. Recommended by a friend"
-                  className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-rose-500"
+                  placeholder="e.g. 2007 • Recommended by a friend"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#262626] border border-white/10 rounded-md text-white placeholder-neutral-500 focus:outline-none focus:border-white"
                 />
               </div>
 
               {formError && (
-                <p className="text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                <p className="text-sm text-red-300 bg-[#E50914]/15 border border-[#E50914]/40 rounded-md px-3 py-2">
                   {formError}
                 </p>
               )}
@@ -442,14 +507,14 @@ export function WatchlistClient({ username, initialItems }: Props) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-sm font-medium border border-gray-200 hover:bg-gray-50 rounded-lg cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-neutral-300 bg-white/5 hover:bg-white/15 border border-white/10 rounded-md transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white rounded-lg cursor-pointer"
+                  className="px-5 py-2 text-sm font-bold bg-[#E50914] hover:bg-[#F40612] disabled:opacity-50 text-white rounded-md transition cursor-pointer"
                 >
                   {isPending ? "Saving..." : "Save"}
                 </button>
